@@ -1,0 +1,19 @@
+---
+interface Props {
+  label?: string;
+  title?: string;
+}
+
+const { label = 'Note', title } = Astro.props;
+---
+
+<aside
+  class="my-7 rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-4 text-[0.95rem] leading-relaxed"
+>
+  <p class="mb-1.5 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-[var(--accent)]">
+    {label}{title ? ` — ${title}` : ''}
+  </p>
+  <div class="text-[var(--fg)] [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+</aside>
